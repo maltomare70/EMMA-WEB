@@ -867,7 +867,7 @@
 
             foreach (var master in DocumentiVisibili)
             {
-                await _docService.CambioStato(master);
+                await _docService.CambioStato(master); //TODO Cambiare stato solo a quelli con delta a 0 ma sia di tipo 1 e di tipo 2
             }
 
             await LoadDataGridData(await CaricaDati());

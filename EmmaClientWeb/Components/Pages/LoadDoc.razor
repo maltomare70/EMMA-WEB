@@ -151,8 +151,8 @@
     private PdfViewer _pdfViewer = default!;
     private IDocServiceClient _docService = default!;
 
-    // 50 MB come limite di upload
-    private const long MaxFileSize = 50L * 1024 * 1024;
+    // 5 MB come limite di upload
+    private const long MaxFileSize = 5L * 1024 * 1024;
 
     protected override void OnInitialized()
     {
@@ -195,6 +195,15 @@
     {
         var file = e.File;
         if (file is null) return;
+
+        // Controllo dimensione prima di leggere lo stream
+        if (file.Size > MaxFileSize)
+        {
+            await _dialogs.ErroreAsync(
+                $"Il file \"{file.Name}\" è di {file.Size / 1024d / 1024d:0.##} MB: " +
+                $"la dimensione massima consentita è {MaxFileSize / 1024 / 1024} MB.");
+            return;
+        }
 
         try
         {
